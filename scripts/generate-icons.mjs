@@ -1,5 +1,5 @@
+import { mkdirSync } from "node:fs";
 import sharp from "sharp";
-import { mkdirSync } from "fs";
 
 mkdirSync("public/icons", { recursive: true });
 
@@ -23,6 +23,9 @@ const svg = `<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://w
 </svg>`;
 
 for (const size of sizes) {
-  await sharp(Buffer.from(svg)).resize(size, size).png().toFile(`public/icons/icon${size}.png`);
-  console.log(`Generated icon${size}.png`);
+	await sharp(Buffer.from(svg))
+		.resize(size, size)
+		.png()
+		.toFile(`public/icons/icon${size}.png`);
+	console.log(`Generated icon${size}.png`);
 }

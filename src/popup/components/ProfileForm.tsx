@@ -148,7 +148,7 @@ export default function ProfileForm() {
 	}) => (
 		<button
 			onClick={() => toggle(section)}
-			className="flex items-center gap-2 w-full py-2 text-left hover:text-primary/80 transition-colors cursor-pointer"
+			className="flex items-center gap-2.5 w-full py-2.5 px-1 text-left rounded-md hover:bg-accent/50 transition-colors cursor-pointer"
 		>
 			{expanded[section] ? (
 				<ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
@@ -158,19 +158,19 @@ export default function ProfileForm() {
 			<Icon className="h-4 w-4 text-muted-foreground" />
 			<span className="text-sm font-medium">{title}</span>
 			{count !== undefined && count > 0 && (
-				<span className="text-xs text-muted-foreground ml-auto">{count}</span>
+				<span className="ml-auto text-[11px] text-muted-foreground/70 bg-secondary rounded-md px-1.5 py-0.5">{count}</span>
 			)}
 		</button>
 	);
 
 	return (
 		<div className="flex flex-col h-full">
-			<div className="flex-1 overflow-y-auto px-4 py-3 space-y-1">
+			<div className="flex-1 overflow-y-auto px-5 py-4 space-y-1">
 				{/* Personal Info */}
 				<SectionHeader icon={User} title="Personal Info" section="personal" />
 				{expanded.personal && (
-					<div className="space-y-2 pl-6 pb-3">
-						<div className="grid grid-cols-2 gap-2">
+				<div className="space-y-2.5 pl-7 pr-1 pb-4 pt-1">
+					<div className="grid grid-cols-2 gap-2.5">
 							<Input
 								placeholder="First name"
 								value={profile.firstName}
@@ -226,28 +226,28 @@ export default function ProfileForm() {
 					count={profile.workExperience.length}
 				/>
 				{expanded.work && (
-					<div className="space-y-3 pl-6 pb-3">
-						{profile.workExperience.map((work) => (
-							<div
-								key={work.id}
-								className="space-y-2 p-3 rounded-lg border border-border/60 bg-card"
-							>
-								<div className="flex items-start justify-between">
-									<Input
-										placeholder="Job title"
-										className="flex-1 mr-2"
+				<div className="space-y-3 pl-7 pr-1 pb-4 pt-1">
+					{profile.workExperience.map((work) => (
+						<div
+							key={work.id}
+							className="space-y-2.5 p-3.5 rounded-xl border border-border bg-card"
+						>
+							<div className="flex items-start justify-between gap-2">
+								<Input
+									placeholder="Job title"
+									className="flex-1"
 										value={work.title}
 										onChange={(e) =>
 											updateWork(work.id, "title", e.target.value)
 										}
 									/>
-									<Button
-										variant="ghost"
-										size="icon"
-										className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
-										onClick={() => removeWork(work.id)}
-									>
-										<Trash2 className="h-3.5 w-3.5" />
+								<Button
+									variant="ghost"
+									size="icon"
+									className="h-9 w-9 shrink-0 text-muted-foreground hover:text-destructive"
+									onClick={() => removeWork(work.id)}
+								>
+									<Trash2 className="h-4 w-4" />
 									</Button>
 								</div>
 								<Input
@@ -257,9 +257,9 @@ export default function ProfileForm() {
 										updateWork(work.id, "company", e.target.value)
 									}
 								/>
-								<div className="grid grid-cols-2 gap-2">
-									<Input
-										placeholder="Start (MM/YYYY)"
+							<div className="grid grid-cols-2 gap-2.5">
+								<Input
+									placeholder="Start (MM/YYYY)"
 										value={work.startDate}
 										onChange={(e) =>
 											updateWork(work.id, "startDate", e.target.value)
@@ -274,15 +274,15 @@ export default function ProfileForm() {
 										}
 									/>
 								</div>
-								<label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
-									<input
-										type="checkbox"
-										checked={work.current}
-										onChange={(e) =>
-											updateWork(work.id, "current", e.target.checked)
-										}
-										className="rounded"
-									/>
+							<label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer select-none">
+								<input
+									type="checkbox"
+									checked={work.current}
+									onChange={(e) =>
+										updateWork(work.id, "current", e.target.checked)
+									}
+									className="rounded accent-violet"
+								/>
 									Currently working here
 								</label>
 								<Textarea
@@ -314,33 +314,33 @@ export default function ProfileForm() {
 					count={profile.education.length}
 				/>
 				{expanded.education && (
-					<div className="space-y-3 pl-6 pb-3">
-						{profile.education.map((edu) => (
-							<div
-								key={edu.id}
-								className="space-y-2 p-3 rounded-lg border border-border/60 bg-card"
-							>
-								<div className="flex items-start justify-between">
-									<Input
-										placeholder="School"
-										className="flex-1 mr-2"
+				<div className="space-y-3 pl-7 pr-1 pb-4 pt-1">
+					{profile.education.map((edu) => (
+						<div
+							key={edu.id}
+							className="space-y-2.5 p-3.5 rounded-xl border border-border bg-card"
+						>
+							<div className="flex items-start justify-between gap-2">
+								<Input
+									placeholder="School"
+									className="flex-1"
 										value={edu.school}
 										onChange={(e) =>
 											updateEdu(edu.id, "school", e.target.value)
 										}
 									/>
-									<Button
-										variant="ghost"
-										size="icon"
-										className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive"
-										onClick={() => removeEdu(edu.id)}
-									>
-										<Trash2 className="h-3.5 w-3.5" />
+								<Button
+									variant="ghost"
+									size="icon"
+									className="h-9 w-9 shrink-0 text-muted-foreground hover:text-destructive"
+									onClick={() => removeEdu(edu.id)}
+								>
+									<Trash2 className="h-4 w-4" />
 									</Button>
 								</div>
-								<div className="grid grid-cols-2 gap-2">
-									<Input
-										placeholder="Degree"
+							<div className="grid grid-cols-2 gap-2.5">
+								<Input
+									placeholder="Degree"
 										value={edu.degree}
 										onChange={(e) =>
 											updateEdu(edu.id, "degree", e.target.value)
@@ -352,7 +352,7 @@ export default function ProfileForm() {
 										onChange={(e) => updateEdu(edu.id, "field", e.target.value)}
 									/>
 								</div>
-								<div className="grid grid-cols-3 gap-2">
+								<div className="grid grid-cols-3 gap-2.5">
 									<Input
 										placeholder="Start"
 										value={edu.startDate}
@@ -394,29 +394,29 @@ export default function ProfileForm() {
 					count={profile.skills.length}
 				/>
 				{expanded.skills && (
-					<div className="space-y-2 pl-6 pb-3">
-						<div className="flex gap-2">
+				<div className="space-y-2.5 pl-7 pr-1 pb-4 pt-1">
+					<div className="flex gap-2">
 							<Input
 								placeholder="Add a skill..."
 								value={skillInput}
 								onChange={(e) => setSkillInput(e.target.value)}
 								onKeyDown={(e) => e.key === "Enter" && addSkill()}
 							/>
-							<Button variant="outline" size="sm" onClick={addSkill}>
-								<Plus className="h-3.5 w-3.5" />
+					<Button variant="outline" size="sm" onClick={addSkill} className="shrink-0">
+							<Plus className="h-3.5 w-3.5" />
 							</Button>
 						</div>
 						{profile.skills.length > 0 && (
 							<div className="flex flex-wrap gap-1.5">
 								{profile.skills.map((skill) => (
-									<span
-										key={skill}
-										className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-secondary text-xs text-secondary-foreground"
-									>
+								<span
+									key={skill}
+									className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-secondary border border-border/50 text-xs text-secondary-foreground"
+								>
 										{skill}
 										<button
 											onClick={() => removeSkill(skill)}
-											className="hover:text-destructive cursor-pointer"
+											className="hover:text-destructive transition-colors cursor-pointer"
 										>
 											<X className="h-3 w-3" />
 										</button>
@@ -429,7 +429,7 @@ export default function ProfileForm() {
 			</div>
 
 			{/* Save button */}
-			<div className="shrink-0 px-4 py-3 border-t border-border">
+			<div className="shrink-0 px-5 py-3.5 border-t border-border bg-card/30">
 				<Button className="w-full" onClick={handleSave} disabled={saving}>
 					<Save className="h-4 w-4" />
 					{saving ? "Saving..." : saved ? "Saved!" : "Save Profile"}

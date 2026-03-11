@@ -46,26 +46,26 @@ function Toggle({
 	description: string;
 }) {
 	return (
-		<label className="flex items-start gap-3 p-3 rounded-lg border border-border/60 bg-card cursor-pointer hover:bg-secondary/20 transition-colors">
+		<label className="flex items-start gap-3.5 p-3.5 rounded-xl border border-border bg-card cursor-pointer hover:bg-accent/30 transition-colors">
 			<div className="pt-0.5">
 				<button
 					role="switch"
 					aria-checked={checked}
 					onClick={() => onChange(!checked)}
-					className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${
+					className={`relative inline-flex h-[22px] w-10 items-center rounded-full transition-colors cursor-pointer ${
 						checked ? "bg-emerald" : "bg-muted"
 					}`}
 				>
-					<span
-						className={`inline-block h-3.5 w-3.5 rounded-full bg-white transition-transform ${
-							checked ? "translate-x-[18px]" : "translate-x-[3px]"
+				<span
+					className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${
+						checked ? "translate-x-[20px]" : "translate-x-[3px]"
 						}`}
 					/>
 				</button>
 			</div>
 			<div className="flex-1">
-				<p className="text-sm font-medium">{label}</p>
-				<p className="text-xs text-muted-foreground mt-0.5">{description}</p>
+			<p className="text-sm font-medium leading-tight">{label}</p>
+			<p className="text-xs text-muted-foreground mt-1 leading-relaxed">{description}</p>
 			</div>
 		</label>
 	);
@@ -96,8 +96,8 @@ export default function AutofillSettings() {
 
 	return (
 		<div className="flex flex-col h-full">
-			<div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
-				<div className="flex items-center gap-2 pb-1">
+		<div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+			<div className="flex items-center gap-2.5 pb-1">
 					<Zap className="h-4 w-4 text-amber" />
 					<h2 className="text-sm font-medium">Autofill Settings</h2>
 				</div>
@@ -123,20 +123,20 @@ export default function AutofillSettings() {
 					description="Automatically detect job application forms when you visit a page."
 				/>
 
-				<div className="pt-2">
+				<div className="pt-1">
 					<Button className="w-full" onClick={triggerAutofill}>
 						<Zap className="h-4 w-4" /> Fill Current Page
 					</Button>
 				</div>
 
-				<div className="rounded-lg border border-border/60 bg-card p-3 mt-2">
-					<div className="flex items-start gap-2">
+			<div className="rounded-xl border border-border bg-card p-3.5">
+				<div className="flex items-start gap-2.5">
 						<Keyboard className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
 						<div>
 							<p className="text-sm font-medium">Keyboard Shortcut</p>
-							<p className="text-xs text-muted-foreground mt-1">
-								Press{" "}
-								<kbd className="px-1.5 py-0.5 rounded bg-muted text-[11px] font-mono">
+						<p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+							Press{" "}
+							<kbd className="px-1.5 py-0.5 rounded-md bg-secondary border border-border text-[11px] font-mono">
 									Ctrl+Shift+F
 								</kbd>{" "}
 								on any page to trigger autofill.
@@ -145,8 +145,8 @@ export default function AutofillSettings() {
 					</div>
 				</div>
 
-				<div className="rounded-lg border border-amber/20 bg-amber/5 p-3">
-					<div className="flex items-start gap-2">
+			<div className="rounded-xl border border-amber/20 bg-amber/5 p-3.5">
+				<div className="flex items-start gap-2.5">
 						<Info className="h-4 w-4 text-amber mt-0.5 shrink-0" />
 						<div>
 							<p className="text-xs text-muted-foreground">

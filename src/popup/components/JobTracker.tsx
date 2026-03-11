@@ -64,7 +64,7 @@ function AddJobForm({ onAdd }: { onAdd: () => void }) {
 	}
 
 	return (
-		<div className="space-y-2 p-3 rounded-lg border border-border/60 bg-card">
+		<div className="space-y-2.5 p-3.5 rounded-xl border border-border bg-card">
 			<Input
 				placeholder="Job title *"
 				value={form.title}
@@ -137,17 +137,17 @@ function JobCard({
 	};
 
 	return (
-		<div className="rounded-lg border border-border/60 bg-card overflow-hidden">
-			<button
-				className="w-full px-3 py-2.5 flex items-start gap-3 text-left hover:bg-secondary/30 transition-colors cursor-pointer"
+	<div className="rounded-xl border border-border bg-card overflow-hidden">
+		<button
+			className="w-full px-3.5 py-3 flex items-start gap-3 text-left hover:bg-accent/40 transition-colors cursor-pointer"
 				onClick={() => setExpanded(!expanded)}
 			>
 				<Building2 className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
 				<div className="flex-1 min-w-0">
 					<p className="text-sm font-medium truncate">{job.title}</p>
-					<p className="text-xs text-muted-foreground truncate">
-						{job.company}
-					</p>
+				<p className="text-xs text-muted-foreground mt-0.5 truncate">
+					{job.company}
+				</p>
 				</div>
 				<div className="flex items-center gap-2 shrink-0">
 					<StatusBadge status={job.status} />
@@ -158,8 +158,8 @@ function JobCard({
 			</button>
 
 			{expanded && (
-				<div className="px-3 pb-3 space-y-2 border-t border-border/40">
-					<div className="flex items-center gap-2 pt-2">
+			<div className="px-3.5 pb-3.5 space-y-2.5 border-t border-border/50">
+				<div className="flex items-center gap-2 pt-2.5">
 						<Select
 							value={job.status}
 							onChange={(e) =>
@@ -247,7 +247,7 @@ export default function JobTracker() {
 		<div className="flex flex-col h-full">
 			{/* Stats bar */}
 			{jobs.length > 0 && (
-				<div className="shrink-0 px-4 pt-3 pb-2">
+				<div className="shrink-0 px-5 pt-3.5 pb-2">
 					<div className="flex gap-3 text-xs text-muted-foreground">
 						<span>{jobs.length} total</span>
 						{counts.applied && (
@@ -266,9 +266,9 @@ export default function JobTracker() {
 			)}
 
 			{/* Search + Filter */}
-			<div className="shrink-0 px-4 py-2 flex gap-2">
-				<div className="relative flex-1">
-					<Search className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+		<div className="shrink-0 px-5 py-2.5 flex gap-2.5">
+			<div className="relative flex-1">
+				<Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
 					<Input
 						placeholder="Search jobs..."
 						className="pl-8"
@@ -276,8 +276,8 @@ export default function JobTracker() {
 						onChange={(e) => setSearch(e.target.value)}
 					/>
 				</div>
-				<Select
-					className="w-[110px]"
+			<Select
+				className="w-[115px]"
 					value={filterStatus}
 					onChange={(e) => setFilterStatus(e.target.value)}
 				>
@@ -291,20 +291,20 @@ export default function JobTracker() {
 			</div>
 
 			{/* Job list */}
-			<div className="flex-1 overflow-y-auto px-4 py-2 space-y-2">
+			<div className="flex-1 overflow-y-auto px-5 py-2.5 space-y-2.5">
 				<AddJobForm onAdd={loadJobs} />
 
 				{filtered.length === 0 && jobs.length > 0 && (
-					<p className="text-center text-sm text-muted-foreground py-8">
+					<p className="text-center text-sm text-muted-foreground py-10">
 						No jobs match your filter
 					</p>
 				)}
 
 				{jobs.length === 0 && (
-					<div className="text-center py-12">
-						<Bookmark className="h-8 w-8 text-muted-foreground/40 mx-auto mb-3" />
+				<div className="text-center py-14">
+					<Bookmark className="h-10 w-10 text-muted-foreground/30 mx-auto mb-3" />
 						<p className="text-sm text-muted-foreground">No tracked jobs yet</p>
-						<p className="text-xs text-muted-foreground/60 mt-1">
+						<p className="text-xs text-muted-foreground/50 mt-1">
 							Add jobs manually or use autofill on job pages
 						</p>
 					</div>

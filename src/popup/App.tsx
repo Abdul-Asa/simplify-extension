@@ -16,16 +16,18 @@ export default function App() {
 	const [tab, setTab] = useState<Tab>("profile");
 
 	return (
-		<div className="flex flex-col h-[520px] w-[380px] bg-background text-foreground">
+		<div className="flex flex-col h-[540px] w-[400px] bg-background text-foreground">
 			{/* Header */}
-			<header className="shrink-0 flex items-center justify-between px-4 py-3 border-b border-border">
-				<div className="flex items-center gap-2">
-					<div className="h-6 w-6 rounded-md bg-gradient-to-br from-violet to-emerald flex items-center justify-center">
-						<Moon className="h-3.5 w-3.5 text-background" />
+			<header className="shrink-0 flex items-center justify-between px-5 py-3.5 border-b border-border bg-card/50">
+				<div className="flex items-center gap-2.5">
+					<div className="h-7 w-7 rounded-lg bg-gradient-to-br from-violet to-emerald flex items-center justify-center shadow-sm">
+						<Moon className="h-4 w-4 text-background" />
 					</div>
-					<h1 className="text-sm font-semibold tracking-tight">tired</h1>
+					<h1 className="text-[15px] font-semibold tracking-tight">
+						tired
+					</h1>
 				</div>
-				<span className="text-[10px] text-muted-foreground tracking-wide uppercase">
+				<span className="text-[10px] text-muted-foreground/60 tracking-widest uppercase font-medium">
 					v0.1
 				</span>
 			</header>
@@ -38,21 +40,25 @@ export default function App() {
 			</main>
 
 			{/* Tab bar */}
-			<nav className="shrink-0 border-t border-border flex">
-				{TABS.map(({ id, label, icon: Icon }) => (
-					<button
-						key={id}
-						onClick={() => setTab(id)}
-						className={`flex-1 flex flex-col items-center gap-1 py-2.5 text-[11px] transition-colors cursor-pointer ${
-							tab === id
-								? "text-foreground"
-								: "text-muted-foreground hover:text-foreground/70"
-						}`}
-					>
-						<Icon className="h-4 w-4" />
-						{label}
-					</button>
-				))}
+			<nav className="shrink-0 border-t border-border bg-card/30">
+				<div className="flex">
+					{TABS.map(({ id, label, icon: Icon }) => (
+						<button
+							key={id}
+							onClick={() => setTab(id)}
+							className={`flex-1 flex flex-col items-center gap-1 py-3 text-[11px] font-medium transition-colors cursor-pointer ${
+								tab === id
+									? "text-foreground"
+									: "text-muted-foreground hover:text-foreground/70"
+							}`}
+						>
+							<Icon
+								className={`h-[18px] w-[18px] ${tab === id ? "text-violet" : ""}`}
+							/>
+							{label}
+						</button>
+					))}
+				</div>
 			</nav>
 		</div>
 	);
